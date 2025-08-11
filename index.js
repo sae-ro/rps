@@ -1,6 +1,8 @@
 let humanScore = 0;
 let computerScore = 0;
 
+let resultsDiv = document.getElementById("results");
+
 function getComputerChoice() {
   let randomNum = Math.floor(Math.random() * 3);
   if (randomNum === 0) return "rock";
@@ -8,16 +10,8 @@ function getComputerChoice() {
   return "scissors";
 }
 
-function getHumanChoice() {
-  let choice;
-  do {
-    choice = prompt("Enter rock, paper, or scissors").toLowerCase();
-  } while (!["rock", "paper", "scissors"].includes(choice));
-  return choice;
-}
-
 function playRound(humanChoice, computerChoice) {
-  console.log(`You chose ${humanChoice}, Computer chose ${computerChoice}`);
+  let roundResult = `You chose ${humanChoice}, Computer chose ${computerChoice}. `;
 
   if (
     (humanChoice === "rock" && computerChoice === "paper") ||
@@ -33,30 +27,20 @@ function playRound(humanChoice, computerChoice) {
     humanScore++;
   }
 
-  console.log(`You scored: ${humanScore}, Computer scored: ${computerScore}`);
+  resultsDiv.innerHTML = `
+    <p>${roundResult}</p>
+    <p>Score — You: ${humanScore}, Computer: ${computerScore}</p>
+  `;
 }
 
-function startGame() {
-  humanScore = 0;
-  computerScore = 0;
+document.getElementById("rock").addEventListener("click", () => {
+  playRound("rock", getComputerChoice());
+});
 
-  for (let i = 0; i < 5; i++) {
-    let humanChoice = getHumanChoice();
-    let computerChoice = getComputerChoice();
-    playRound(humanChoice, computerChoice);
-  }
+document.getElementById("paper").addEventListener("click", () => {
+  playRound("paper", getComputerChoice());
+});
 
-  if (humanScore > computerScore) {
-    alert(
-      `Final Score — You: ${humanScore}, Computer: ${computerScore} 🎉 You win!`
-    );
-  } else if (humanScore < computerScore) {
-    alert(
-      `Final Score — You: ${humanScore}, Computer: ${computerScore} 😞 You lose!`
-    );
-  } else {
-    alert(
-      `Final Score — You: ${humanScore}, Computer: ${computerScore} 🤝 It's a draw!`
-    );
-  }
-}
+document.getElementById("scissors").addEventListener("click", () => {
+  playRound("scissors", getComputerChoice());
+});
